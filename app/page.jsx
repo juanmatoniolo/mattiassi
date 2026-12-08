@@ -1,5 +1,7 @@
 import Image from "next/image";
 import StickyBar from "@/components/StickyBar";
+import { ArrowIcon, CarIcon, ChatIcon, CoolerIcon, PinIcon } from "@/components/icons";
+import { Countdown, GeneralOnly, Price, PresaleOnly, PricingProvider } from "@/components/Pricing";
 import luna from "@/public/luna.jpg";
 import patio from "@/public/patio.jpg";
 import {
@@ -7,26 +9,35 @@ import {
   MAPS_URL,
   PRICE_GENERAL,
   PRICE_PRESALE,
+  SAVINGS,
   WA_LIST_URL,
   WA_URL,
   WHATSAPP_DISPLAY,
-  getPricing,
+  isPresale,
 } from "@/lib/event";
 
-// La página se regenera cada 5 min, así el precio cambia solo el lunes 14/12 sin redeploy.
+// Se regenera cada 5 min; además el precio y la preventa se actualizan en vivo en el navegador.
 export const revalidate = 300;
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
-export default function Home() {
-  const { presale, current, label } = getPricing();
-
+function CtaButton({ children = "ANOTARME POR WHATSAPP" }) {
   return (
-    <>
+    <a className="buy" href={WA_LIST_URL} {...ext}>
+      <ChatIcon />
+      {children}
+    </a>
+  );
+}
+
+export default function Home() {
+  return (
+    <PricingProvider initial={isPresale()}>
+      {/* 1. HERO: qué, cuándo, dónde + acción principal a la vista */}
       <section className="hero" id="inicio">
         <Image
           src={luna}
-          alt="Amigos alrededor de un fogón en la playa, de noche, con la luna"
+          alt="Amigos alrededor de un fogón de noche, con la luna"
           priority
           fill
           sizes="100vw"
@@ -36,160 +47,173 @@ export default function Home() {
         <div className="top">
           <div className="wrap">
             <span>CAMPO DE MATTIASSI</span>
-            <span>SÁB 26.12 · 00 HS</span>
+            <a href={MAPS_URL} {...ext} className="top-map">
+              <PinIcon /> CÓMO LLEGAR
+            </a>
           </div>
         </div>
 
         <div className="heroin">
           <div className="wrap">
-            <div>
-              <p className="kick">SÁBADO 26 DE DICIEMBRE · DESDE LAS 00:00</p>
-              <h1>
-                NOS VEMOS <span>EL 26</span>
-              </h1>
-              <p className="sub">
-                Fogón, música, barra y conservadora en el Campo de Mattiassi. Sin hora límite.
-              </p>
-            </div>
+            <p className="kick">SÁBADO 26/12 · DESDE LAS 00:00</p>
+            <h1>
+              NOS VEMOS <span>EL 26</span>
+            </h1>
+            <p className="sub">
+              DJ Todone y DJ Valee2k, fogón y barra en el Campo de Mattiassi. Hasta que salga el sol.
+            </p>
 
-            <div className="ticket" id="entrada">
-              <div className="tk-badge">CUPOS LIMITADOS</div>
-              <div className="tk-row">
-                <div>
-                  <div className="tk-name">{label}</div>
-                  <div className="tk-date">
-                    {presale ? "Hasta el domingo 13/12" : "Sáb 26.12 · 00:00 hs"}
-                  </div>
-                </div>
-                <div className="price">{current}</div>
-              </div>
-              {presale && (
-                <p className="tk-next">
-                  Desde el lunes 14/12: <b>{PRICE_GENERAL}</b>
-                </p>
-              )}
-              <div className="cut" aria-hidden="true" />
-              <ul className="tk-list">
-                <li>
-                  <span>Lugar</span>
-                  <b>
-                    <a href={MAPS_URL} {...ext}>
-                      Campo de Mattiassi ↗
-                    </a>
-                  </b>
-                </li>
-                <li>
-                  <span>Barra</span>
-                  <b>Bebidas y hielo</b>
-                </li>
-                <li>
-                  <span>Conservadora</span>
-                  <b>Se puede traer</b>
-                </li>
-                <li>
-                  <span>Estacionamiento</span>
-                  <b>Limitado</b>
-                </li>
-              </ul>
-              <a className="buy" href={WA_LIST_URL} {...ext}>
-                ANOTARME EN LA LISTA
-              </a>
-              <p className="note">Te abre WhatsApp con el mensaje listo · {WHATSAPP_DISPLAY}</p>
+            <div className="hero-cta" id="cta-hero">
+              <Countdown />
+              <CtaButton />
+              <p className="micro">
+                <PresaleOnly>
+                  Preventa <b>{PRICE_PRESALE}</b> · después {PRICE_GENERAL} · <b className="red">cupos limitados</b>
+                </PresaleOnly>
+                <GeneralOnly>
+                  Entrada <b>{PRICE_GENERAL}</b> · <b className="red">cupos limitados</b>
+                </GeneralOnly>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {presale && (
-        <section className="band promo" aria-labelledby="precios">
-          <div className="wrap">
-            <h2 id="precios">PREVENTA</h2>
+      {/* 2. LINE UP: los dos DJs como protagonistas */}
+      <section className="band lineup-band" aria-labelledby="lineup-h">
+        <div className="wrap">
+          <p className="eyebrow">LA NOCHE</p>
+          <h2 id="lineup-h">LINE UP</h2>
+          <div className="djs">
+            {LINEUP.map((dj, i) => (
+              <article className={`dj-card${dj.accent ? " accent" : ""}`} key={dj.name}>
+                <span className="dj-num" aria-hidden="true">
+                  0{i + 1}
+                </span>
+                <p className="dj-time">
+                  {dj.from} <ArrowIcon /> {dj.to}
+                </p>
+                <h3 className="dj-name">{dj.name}</h3>
+                <p className="dj-role">{dj.role}</p>
+              </article>
+            ))}
+          </div>
+          <div className="timeline" aria-hidden="true">
+            <span>00:00</span>
+            <span>03:00</span>
+            <span>AMANECER</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. BEBIDA + ESTACIONAMIENTO + CÓMO LLEGAR: lo práctico, antes de pedir la entrada */}
+      <section className="band flush-top" aria-labelledby="bebida-h">
+        <div className="wrap">
+          <p className="eyebrow">ANTES DE IR</p>
+          <h2 id="bebida-h">TRAÉ TU BEBIDA</h2>
+          <div className="know">
+            <div className="know-card good">
+              <span className="know-ico">
+                <CoolerIcon />
+              </span>
+              <h3>Podés llegar con tu conservadora</h3>
+              <p>Y si te falta algo, hay barra con bebidas y venta de hielo.</p>
+            </div>
+            <div className="know-card warn">
+              <span className="know-ico">
+                <CarIcon />
+              </span>
+              <h3>Estacionamiento limitado</h3>
+              <p>Compartí el auto o vení en grupo para no quedarte sin lugar.</p>
+            </div>
+          </div>
+
+          <a className="route" href={MAPS_URL} {...ext}>
+            <span className="route-pin" aria-hidden="true">
+              <PinIcon />
+            </span>
+            <span className="route-text">
+              <b>CÓMO LLEGAR</b>
+              <span>Te muestra el recorrido en Google Maps desde donde estás</span>
+            </span>
+            <span className="route-go" aria-hidden="true">
+              <ArrowIcon />
+            </span>
+          </a>
+        </div>
+      </section>
+
+      {/* 4. ENTRADA: el gran cierre. Pregunta, urgencia, precio y cómo anotarse */}
+      <section className="band entry" id="entrada" aria-labelledby="entrada-h">
+        <div className="wrap">
+          <div className="entry-head">
+            <p className="eyebrow red">ENTRADA · CUPOS LIMITADOS</p>
+            <h2 id="entrada-h">
+              ¿NOS VEMOS <span>EL 26?</span>
+            </h2>
+            <p className="final-sub">
+              <PresaleOnly>Anotate antes del domingo y pagás {PRICE_PRESALE}. </PresaleOnly>
+              Los cupos son limitados.
+            </p>
+            <Countdown />
+          </div>
+
+          <PresaleOnly>
             <div className="tiers">
               <div className="tier now">
-                <div className="l">Hasta el domingo 13/12</div>
+                <span className="tier-tag">AHORA</span>
+                <div className="l">Preventa hasta el domingo 13/12</div>
                 <div className="p">{PRICE_PRESALE}</div>
-                <div className="s">Precio actual</div>
+                <div className="s">Ahorrás {SAVINGS} anotándote ahora</div>
               </div>
-              <div className="tier">
+              <div className="tier later">
                 <div className="l">Desde el lunes 14/12</div>
                 <div className="p">{PRICE_GENERAL}</div>
                 <div className="s">Precio general</div>
               </div>
             </div>
-            <p className="promo-note">Los cupos son limitados: anotate antes de que se agoten.</p>
-          </div>
-        </section>
-      )}
+          </PresaleOnly>
+          <GeneralOnly>
+            <div className="tiers single">
+              <div className="tier now">
+                <div className="l">Entrada general</div>
+                <div className="p">{PRICE_GENERAL}</div>
+                <div className="s">Cupos limitados</div>
+              </div>
+            </div>
+          </GeneralOnly>
 
-      <section className="band" id="lista" aria-labelledby="lista-h">
-        <div className="wrap">
-          <h2 id="lista-h">LISTA POR WHATSAPP</h2>
           <ol className="steps">
-            <li>Tocá “Anotarme en la lista”.</li>
-            <li>Se abre WhatsApp con el mensaje listo: mandalo.</li>
+            <li>Tocá “Anotarme por WhatsApp”.</li>
+            <li>Se abre el chat con el mensaje listo: mandalo.</li>
             <li>Te anotamos en la lista y te pasamos los datos.</li>
           </ol>
-        </div>
-      </section>
 
-      <section className="band" aria-labelledby="lineup-h">
-        <div className="wrap">
-          <h2 id="lineup-h">LINE UP</h2>
-          <div className="lineup">
-            {LINEUP.map((dj) => (
-              <div className="dj" key={dj.name}>
-                <div className={`n${dj.accent ? " red" : ""}`}>{dj.name}</div>
-                <div className="t">{dj.time}</div>
-              </div>
-            ))}
+          <div className="entry-cta" id="cta-final">
+            <CtaButton>
+              ANOTARME · <Price />
+            </CtaButton>
           </div>
         </div>
       </section>
 
-      <section className="band flush-top" aria-labelledby="info-h">
+      {/* 5. PREGUNTAS: objeciones restantes */}
+      <section className="band flush-top" aria-labelledby="faq-h">
         <div className="wrap two">
           <div>
-            <h2 id="info-h">LA INFO</h2>
-            <div className="facts">
-              <Fact label="Fecha" value="Sábado 26 de diciembre" />
-              <Fact label="Arranca" value="00:00 hs" />
-              <Fact label="Dónde" value="Campo de Mattiassi">
-                <a className="vlink" href={MAPS_URL} {...ext}>
-                  Ver en el mapa →
-                </a>
-              </Fact>
-              <Fact label="Entrada" value={current}>
-                <span className="fsub">
-                  {presale ? `Preventa hasta dom 13/12 · luego ${PRICE_GENERAL}` : "Precio general"}
-                </span>
-              </Fact>
-              <Fact label="Cupos" value="Limitados" red />
-              <Fact label="Conservadora" value="Se puede traer" />
-              <Fact label="Barra" value="Bebidas y venta de hielo" />
-              <Fact label="Estacionamiento" value="Limitado" red />
-            </div>
-
-            <a className="map" href={MAPS_URL} {...ext}>
-              <div>
-                <b>Ubicación del campo</b>
-                <span>Abrí Google Maps para ver cómo llegar</span>
-              </div>
-              <i>CÓMO LLEGAR →</i>
-            </a>
-
-            <section className="faq" aria-labelledby="faq-h">
-              <h3 id="faq-h" className="faq-title">
-                PREGUNTAS FRECUENTES
-              </h3>
+            <h2 id="faq-h">DUDAS</h2>
+            <div className="faq">
               <Faq q="¿Cuánto sale la entrada?">
-                {PRICE_PRESALE} en preventa hasta el domingo 13/12. Desde el lunes 14/12 pasa a{" "}
-                {PRICE_GENERAL}. Los cupos son limitados.
+                <PresaleOnly>
+                  {PRICE_PRESALE} en preventa hasta el domingo 13/12. Desde el lunes 14/12 pasa a {PRICE_GENERAL}.
+                </PresaleOnly>
+                <GeneralOnly>{PRICE_GENERAL}. La preventa ya terminó.</GeneralOnly> Los cupos son limitados.
               </Faq>
               <Faq q="¿Cómo consigo la entrada?">
                 Es con lista: escribinos por WhatsApp al {WHATSAPP_DISPLAY} y te anotamos.
               </Faq>
-              <Faq q="¿Puedo llevar conservadora?">
-                Sí, podés llegar con tu conservadora. Además hay barra con bebidas y venta de hielo.
+              <Faq q="¿Puedo llevar mi bebida?">
+                Sí, podés llegar con tu conservadora. También hay barra con bebidas y venta de hielo.
               </Faq>
               <Faq q="¿Hay estacionamiento?">
                 Sí, pero es limitado. Si podés, compartí el auto o vení en grupo.
@@ -199,10 +223,11 @@ export default function Home() {
                 <a href={MAPS_URL} {...ext}>
                   Cómo llegar
                 </a>{" "}
-                y se abre la ubicación del campo en Google Maps.
+                y Google Maps te muestra el recorrido hasta el campo desde donde estés.
               </Faq>
-              <Faq q="¿Hasta qué hora es?">
-                Arranca a las 00:00 y no tiene hora límite: DJ Valee2k toca hasta que salga el sol.
+              <Faq q="¿A qué hora empieza y termina?">
+                Arranca el sábado 26/12 a las 00:00. DJ Todone toca hasta las 03:00 y DJ Valee2k sigue hasta
+                que salga el sol.
               </Faq>
               <Faq q="¿Tengo otra duda?">
                 Escribinos por WhatsApp al{" "}
@@ -211,7 +236,7 @@ export default function Home() {
                 </a>
                 .
               </Faq>
-            </section>
+            </div>
           </div>
 
           <div className="photo">
@@ -219,7 +244,7 @@ export default function Home() {
               src={patio}
               alt="Grupo de amigos alrededor del fogón en un patio de noche"
               fill
-              sizes="(max-width: 860px) 90vw, 45vw"
+              sizes="(max-width: 860px) 92vw, 45vw"
               placeholder="blur"
             />
           </div>
@@ -230,34 +255,18 @@ export default function Home() {
         <div className="wrap">
           <span>
             <a href={MAPS_URL} {...ext}>
-              Campo de Mattiassi (ver mapa)
+              Campo de Mattiassi (cómo llegar)
             </a>{" "}
-            · Sábado 26.12 · 00:00 hs
+            · Sábado 26/12 · 00:00 hs
           </span>
-          <span>WhatsApp {WHATSAPP_DISPLAY}</span>
+          <a href={WA_URL} {...ext}>
+            WhatsApp {WHATSAPP_DISPLAY}
+          </a>
         </div>
       </footer>
 
-      <StickyBar targetId="entrada">
-        <div className="p">
-          {current}
-          <small>{presale ? "PREVENTA · HASTA DOM 13/12" : "ENTRADA GENERAL · SÁB 26.12"}</small>
-        </div>
-        <a className="buy" href={WA_LIST_URL} {...ext}>
-          ANOTARME
-        </a>
-      </StickyBar>
-    </>
-  );
-}
-
-function Fact({ label, value, red, children }) {
-  return (
-    <div className="fact">
-      <div className="l">{label}</div>
-      <div className={`v${red ? " red" : ""}`}>{value}</div>
-      {children}
-    </div>
+      <StickyBar />
+    </PricingProvider>
   );
 }
 

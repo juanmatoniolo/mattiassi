@@ -1,22 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { WA_LIST_URL } from "@/lib/event";
+import { ChatIcon } from "./icons";
+import { Countdown, Price, usePresale } from "./Pricing";
 
-// Barra inferior con precio + botón: aparece cuando el ticket del hero sale de pantalla.
-export default function StickyBar({ targetId, children }) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const target = document.getElementById(targetId);
-    if (!target) return;
-    const io = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting));
-    io.observe(target);
-    return () => io.disconnect();
-  }, [targetId]);
+// Barra fija al pie, siempre visible: precio, contador corriendo y botón para anotarse.
+export default function StickyBar() {
+  const presale = usePresale();
 
   return (
-    <div className={`sticky${visible ? " on" : ""}`} inert={!visible}>
-      <div className="wrap">{children}</div>
+    <div className="sticky">
+      <div className="wrap">
+        <div className="sticky-info">
+          <small>{presale ? "PREVENTA · TERMINA EN" : "ENTRADA · FALTAN PARA EL 26"}</small>
+          <div className="sticky-row">
+            <span className="p">
+              <Price />
+            </span>
+            <Countdown compact />
+          </div>
+        </div>
+        <a className="buy" href={WA_LIST_URL} target="_blank" rel="noopener noreferrer">
+          <ChatIcon />
+          ANOTARME
+        </a>
+      </div>
     </div>
   );
 }

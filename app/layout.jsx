@@ -49,7 +49,8 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es-AR" className={`${anton.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      {/* suppressHydrationWarning: algunas extensiones (p. ej. ColorZilla) agregan atributos al <body> */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
