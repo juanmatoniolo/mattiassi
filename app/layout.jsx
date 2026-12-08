@@ -1,4 +1,5 @@
 import { Anton, Inter } from "next/font/google";
+import { getDescription } from "@/lib/event";
 import "./globals.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
@@ -13,32 +14,35 @@ const siteUrl =
     : "http://localhost:3000");
 
 const title = "NOS VEMOS EL 26 · Campo de Mattiassi";
-const description =
-  "Sábado 26/12 desde las 00:00. DJ Todone y DJ Valee2k, fogón, barra con bebidas y hielo. Preventa $10.000 hasta el domingo 13. Cupos limitados.";
 
 // Las imágenes de vista previa (opengraph-image.jpg / twitter-image.jpg) y los íconos
 // (favicon.ico, icon.svg, apple-icon.png) están en /app y Next.js genera sus etiquetas solo.
-export const metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
-  applicationName: "Mattiassi 26.12",
-  alternates: { canonical: "/" },
-  openGraph: {
+// La descripción se calcula en cada regeneración de la página (cada 5 min, ver app/page.jsx),
+// así desde el lunes 14/12 la vista previa dice $12.000 en vez de la preventa.
+export function generateMetadata() {
+  const description = getDescription();
+  return {
+    metadataBase: new URL(siteUrl),
     title,
     description,
-    url: "/",
-    siteName: "Campo de Mattiassi",
-    locale: "es_AR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-  formatDetection: { telephone: false },
-};
+    applicationName: "Mattiassi 26.12",
+    alternates: { canonical: "/" },
+    openGraph: {
+      title,
+      description,
+      url: "/",
+      siteName: "Campo de Mattiassi",
+      locale: "es_AR",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+    formatDetection: { telephone: false },
+  };
+}
 
 export const viewport = {
   themeColor: "#07080c",
