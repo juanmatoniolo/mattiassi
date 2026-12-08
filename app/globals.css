@@ -226,7 +226,7 @@ h2 span {
 .top {
   position: absolute;
   inset: 0 0 auto;
-  z-index: 2;
+  z-index: 3; /* por encima de .heroin, que se superpone con su padding y tapaba los clics */
   padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
 }
 
@@ -241,10 +241,25 @@ h2 span {
   color: var(--mute);
 }
 
-.top .wrap > span {
+.top-place {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.top-place:hover {
+  color: var(--ink);
+  text-decoration-color: var(--red);
 }
 
 .top-map {
@@ -260,6 +275,19 @@ h2 span {
   backdrop-filter: blur(6px);
   color: var(--ink);
   text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.top-map:hover {
+  background: rgb(7 8 12 / 0.8);
+  border-color: var(--red);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.45);
+}
+
+.top-map:active {
+  transform: scale(0.97);
 }
 
 .top-map svg {

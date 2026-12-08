@@ -46,7 +46,9 @@ export default function Home() {
         />
         <div className="top">
           <div className="wrap">
-            <span>CAMPO DE MATTIASSI</span>
+            <a href={MAPS_URL} {...ext} className="top-place" aria-label="Campo de Mattiassi: cómo llegar en Google Maps">
+              CAMPO DE MATTIASSI
+            </a>
             <a href={MAPS_URL} {...ext} className="top-map">
               <PinIcon /> CÓMO LLEGAR
             </a>
