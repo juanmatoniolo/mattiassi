@@ -4,20 +4,40 @@ import "./globals.css";
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
 const inter = Inter({ weight: ["500", "700", "800"], subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const description =
-  "Sábado 26/12 desde las 00:00 en el Campo de Mattiassi. DJ Todone y DJ Valee2k, fogón, barra con bebidas y hielo. Preventa $10.000 hasta el domingo 13. Cupos limitados.";
+// URL pública para que las vistas previas usen links absolutos.
+// En Vercel se toma sola del dominio de producción; NEXT_PUBLIC_SITE_URL permite forzar un dominio propio.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
+const title = "NOS VEMOS EL 26 · Campo de Mattiassi";
+const description =
+  "Sábado 26/12 desde las 00:00. DJ Todone y DJ Valee2k, fogón, barra con bebidas y hielo. Preventa $10.000 hasta el domingo 13. Cupos limitados.";
+
+// Las imágenes de vista previa (opengraph-image.jpg / twitter-image.jpg) y los íconos
+// (favicon.ico, icon.svg, apple-icon.png) están en /app y Next.js genera sus etiquetas solo.
 export const metadata = {
-  title: "Mattiassi 26.12 · Nos vemos el 26",
+  metadataBase: new URL(siteUrl),
+  title,
   description,
+  applicationName: "Mattiassi 26.12",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "NOS VEMOS EL 26 · Campo de Mattiassi",
+    title,
     description,
-    images: [{ url: "/luna.jpg", alt: "Fogón de noche bajo la luna" }],
+    url: "/",
+    siteName: "Campo de Mattiassi",
     locale: "es_AR",
     type: "website",
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+  formatDetection: { telephone: false },
 };
 
 export const viewport = {
