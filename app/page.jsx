@@ -62,7 +62,7 @@ export default function Home() {
               NOS VEMOS <span>EL 26</span>
             </h1>
             <p className="sub">
-              DJ Todone y DJ Valee2k, fogón y barra en el Campo de Mattiassi. Hasta que salga el sol.
+              DJ Todone y MAYKOL, fogón y barra en el Campo de Mattiassi. Hasta que salga el sol.
             </p>
 
             <div className="hero-cta" id="cta-hero">
