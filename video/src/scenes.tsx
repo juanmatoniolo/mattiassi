@@ -124,7 +124,7 @@ export const HookScene: React.FC = () => {
               textShadow: `0 0 60px ${C.red}99, 0 8px 40px rgba(0,0,0,0.7)`,
             }}
           >
-            26.12
+            02.01
           </Headline>
           <Label
             color={C.amber}
@@ -327,7 +327,7 @@ export const CtaScene: React.FC = () => {
         </div>
 
         <Label style={{ marginTop: "auto", fontSize: 40, opacity: interpolate(frame, [80, 92], [0, 1], clamp) }}>
-          Sáb 26.12 · Campo de Mattiassi
+          Sáb 02.01 · Campo de Mattiassi
         </Label>
       </AbsoluteFill>
     </AbsoluteFill>
