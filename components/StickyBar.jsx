@@ -12,7 +12,7 @@ export default function StickyBar() {
     <div className="sticky">
       <div className="wrap">
         <div className="sticky-info">
-          <small>{presale ? "PREVENTA · TERMINA EN" : "ENTRADA · FALTAN PARA EL 26"}</small>
+          <small>{presale ? "PREVENTA · TERMINA EN" : "ENTRADA · FALTAN PARA EL 2"}</small>
           <div className="sticky-row">
             <span className="p">
               <Price />

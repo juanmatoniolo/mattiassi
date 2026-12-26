@@ -13,7 +13,7 @@ const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-const title = "NOS VEMOS EL 26 · Campo de Mattiassi";
+const title = "NOS VEMOS EL 2 · Campo de Mattiassi";
 
 // Las imágenes de vista previa (opengraph-image.jpg / twitter-image.jpg) y los íconos
 // (favicon.ico, icon.svg, apple-icon.png) están en /app y Next.js genera sus etiquetas solo.
@@ -25,7 +25,7 @@ export function generateMetadata() {
     metadataBase: new URL(siteUrl),
     title,
     description,
-    applicationName: "Mattiassi 26.12",
+    applicationName: "Mattiassi 02.01",
     alternates: { canonical: "/" },
     openGraph: {
       title,

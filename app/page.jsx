@@ -57,9 +57,9 @@ export default function Home() {
 
         <div className="heroin">
           <div className="wrap">
-            <p className="kick">SÁBADO 26/12 · DESDE LAS 00:00</p>
+            <p className="kick">SÁBADO 2/1 · DESDE LAS 00:00</p>
             <h1>
-              NOS VEMOS <span>EL 26</span>
+              NOS VEMOS <span>EL 2</span>
             </h1>
             <p className="sub">
               DJ Todone y MAYKOL, fogón y barra en el Campo de Mattiassi. Hasta que salga el sol.
@@ -151,7 +151,7 @@ export default function Home() {
           <div className="entry-head">
             <p className="eyebrow red">ENTRADA · CUPOS LIMITADOS</p>
             <h2 id="entrada-h">
-              ¿NOS VEMOS <span>EL 26?</span>
+              ¿NOS VEMOS <span>EL 2?</span>
             </h2>
             <p className="final-sub">
               <PresaleOnly>Anotate antes del domingo y pagás {PRICE_PRESALE}. </PresaleOnly>
@@ -228,7 +228,7 @@ export default function Home() {
                 y Google Maps te muestra el recorrido hasta el campo desde donde estés.
               </Faq>
               <Faq q="¿A qué hora empieza y termina?">
-                Arranca el sábado 26/12 a las 00:00. DJ Todone toca hasta las 03:00 y DJ Valee2k sigue hasta
+                Arranca el sábado 2/1 a las 00:00. DJ Todone toca hasta las 03:00 y DJ Valee2k sigue hasta
                 que salga el sol.
               </Faq>
               <Faq q="¿Tengo otra duda?">
@@ -259,7 +259,7 @@ export default function Home() {
             <a href={MAPS_URL} {...ext}>
               Campo de Mattiassi (cómo llegar)
             </a>{" "}
-            · Sábado 26/12 · 00:00 hs
+            · Sábado 2/1 · 00:00 hs
           </span>
           <a href={WA_URL} {...ext}>
             WhatsApp {WHATSAPP_DISPLAY}

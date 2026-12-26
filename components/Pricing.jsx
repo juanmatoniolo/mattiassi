@@ -60,7 +60,7 @@ export function Countdown({ compact = false }) {
 
   const target = presale ? PRESALE_END : EVENT_START;
   const parts = now === null ? null : split(target - now);
-  const label = presale ? `Preventa ${PRICE_PRESALE} · termina en` : "Faltan para el 26";
+  const label = presale ? `Preventa ${PRICE_PRESALE} · termina en` : "Faltan para el 2";
 
   if (compact) {
     const [[d], [h], [m], [s]] = parts ?? split(0);
